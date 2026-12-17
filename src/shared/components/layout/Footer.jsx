@@ -19,7 +19,7 @@ export default function Footer() {
             <p className="font-body text-base text-cream-200/70 leading-relaxed mb-5">
               Nairobi's home for Nescafé Dolce Gusto. Premium machines and pods, delivered to your door.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href="https://wa.me/254114086711"
                 target="_blank"
@@ -45,6 +45,20 @@ export default function Footer() {
                   <rect x="2" y="2" width="13" height="13" rx="4" stroke="currentColor" strokeWidth="1.3"/>
                   <circle cx="8.5" cy="8.5" r="3" stroke="currentColor" strokeWidth="1.3"/>
                   <circle cx="12.2" cy="4.8" r="0.8" fill="currentColor"/>
+                </svg>
+              </a>
+
+              <a
+                href="https://www.tiktok.com/@coffee.machines.ke"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on TikTok"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 text-cream-200
+                  hover:bg-white/20 hover:text-cream-50 transition-all duration-200"
+              >
+                <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true">
+                  <path d="M9.5 2.5v8.2a2.9 2.9 0 11-2.9-2.9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M9.5 2.5c.2 1.9 1.4 3.2 3.4 3.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </a>
             </div>
