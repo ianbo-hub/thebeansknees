@@ -95,7 +95,7 @@ export default function MachinesSection({ machines, loading }) {
             Not sure which machine is right for you?
           </p>
           <a
-            href="https://wa.me/254114086711?text=Hi%20Coffee%20Machines%20KE!%20I%20need%20help%20choosing%20a%20machine."
+            href="https://wa.me/254732267694?text=Hi%20Coffee%20Machines%20KE!%20I%20need%20help%20choosing%20a%20machine."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-ui text-sm font-medium text-amber-brand

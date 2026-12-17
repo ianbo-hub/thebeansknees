@@ -15,7 +15,7 @@ export function EmptyMachines() {
         Our machines are freshly stocked — WhatsApp us and we'll let you know exactly what's available right now.
       </p>
       <a
-        href="https://wa.me/254114086711?text=Hi%20Coffee%20Machines%20KE!%20Which%20machines%20do%20you%20currently%20have%20in%20stock%3F"
+        href="https://wa.me/254732267694?text=Hi%20Coffee%20Machines%20KE!%20Which%20machines%20do%20you%20currently%20have%20in%20stock%3F"
         target="_blank"
         rel="noopener noreferrer"
         className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-whatsapp text-white font-ui text-sm font-medium"
@@ -40,7 +40,7 @@ export function EmptyPods() {
         Stock moves fast. WhatsApp us for live availability — we typically restock within 48 hours.
       </p>
       <a
-        href="https://wa.me/254114086711?text=Hi%20Coffee%20Machines%20KE!%20Which%20pods%20do%20you%20have%20available%3F"
+        href="https://wa.me/254732267694?text=Hi%20Coffee%20Machines%20KE!%20Which%20pods%20do%20you%20have%20available%3F"
         target="_blank"
         rel="noopener noreferrer"
         className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-whatsapp text-white font-ui text-sm font-medium"

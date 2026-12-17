@@ -21,7 +21,7 @@ export default function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href="https://wa.me/254114086711"
+                href="https://wa.me/254732267694"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full bg-whatsapp text-white font-ui text-sm font-medium
@@ -30,7 +30,7 @@ export default function Footer() {
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M13.5 8a5.5 5.5 0 01-8.2 4.77L2 14l1.23-3.3A5.5 5.5 0 1113.5 8z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
                 </svg>
-                +254 114 086 711
+                +254 732 267 694
               </a>
 
               <a

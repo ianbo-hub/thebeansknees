@@ -69,12 +69,12 @@ export default function PrivacyPolicy() {
               <p className="mt-3">
                 Contact us any time at{' '}
                 <a
-                  href="https://wa.me/254114086711"
+                  href="https://wa.me/254732267694"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-amber-brand underline hover:text-amber-brand/80"
                 >
-                  +254 114 086 711
+                  +254 732 267 694
                 </a>{' '}
                 (WhatsApp, Mon–Sun 8am–8pm).
               </p>
@@ -214,12 +214,12 @@ export default function PrivacyPolicy() {
                 To request deletion of any data we hold about you, send us a WhatsApp
                 message at{' '}
                 <a
-                  href="https://wa.me/254114086711?text=Hi%2C%20I%27d%20like%20to%20request%20deletion%20of%20my%20personal%20data."
+                  href="https://wa.me/254732267694?text=Hi%2C%20I%27d%20like%20to%20request%20deletion%20of%20my%20personal%20data."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-amber-brand underline hover:text-amber-brand/80"
                 >
-                  +254 114 086 711
+                  +254 732 267 694
                 </a>{' '}
                 with the subject "Data deletion request". We will process your request within
                 30 days.
@@ -240,12 +240,12 @@ export default function PrivacyPolicy() {
               <p>
                 For any privacy-related questions, contact us on WhatsApp at{' '}
                 <a
-                  href="https://wa.me/254114086711"
+                  href="https://wa.me/254732267694"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-amber-brand underline hover:text-amber-brand/80"
                 >
-                  +254 114 086 711
+                  +254 732 267 694
                 </a>
                 , Mon–Sun 8am–8pm.
               </p>

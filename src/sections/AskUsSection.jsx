@@ -183,7 +183,7 @@ export default function AskUsSection() {
               </form>
 
               <p className="mt-4 font-ui text-xs text-center text-brown-600">
-                +254 114 086 711 · Mon–Sun 8am–8pm
+                +254 732 267 694 · Mon–Sun 8am–8pm
               </p>
 
               {/* Privacy note */}

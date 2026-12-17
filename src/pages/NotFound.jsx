@@ -58,7 +58,7 @@ export default function NotFound() {
           </a>
 
           <a
-            href="https://wa.me/254114086711"
+            href="https://wa.me/254732267694"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-7 py-3.5 rounded-full

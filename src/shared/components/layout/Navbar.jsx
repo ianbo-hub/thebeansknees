@@ -137,7 +137,7 @@ export default function Navbar() {
 
           <div className="mt-6 animate-fadeUp opacity-0" style={{ animationDelay: '280ms' }}>
             <a
-              href="https://wa.me/254114086711"
+              href="https://wa.me/254732267694"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-6 py-3 rounded-full bg-whatsapp text-white font-ui text-sm font-medium"

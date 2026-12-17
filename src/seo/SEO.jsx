@@ -14,7 +14,7 @@ const JSON_LD_LOCAL_BUSINESS = {
     'https://www.instagram.com/coffee_machines_ke',
     'https://www.tiktok.com/@coffee.machines.ke',
   ],
-  telephone:     '+254114086711',
+  telephone:     '+254732267694',
   areaServed:    { '@type': 'City', name: 'Nairobi', addressCountry: 'KE' },
   address: {
     '@type':           'PostalAddress',

@@ -206,12 +206,12 @@ export default function CookiePolicy() {
               <p>
                 Questions? WhatsApp us at{' '}
                 <a
-                  href="https://wa.me/254114086711"
+                  href="https://wa.me/254732267694"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-amber-brand underline hover:text-amber-brand/80"
                 >
-                  +254 114 086 711
+                  +254 732 267 694
                 </a>
                 , Mon–Sun 8am–8pm.
               </p>
