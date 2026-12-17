@@ -34,18 +34,18 @@ function FaqItem({ faq }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="border-b border-white/10 last:border-0">
+    <div className="border-b border-brown-900/15 last:border-0">
       <button
         onClick={() => setOpen(v => !v)}
         className="w-full flex items-center justify-between gap-4 py-5 text-left
           hover:text-amber-brand transition-colors group"
         aria-expanded={open}
       >
-        <span className="font-body text-lg text-cream-50 group-hover:text-amber-brand transition-colors">
+        <span className="font-body text-lg text-brown-900 group-hover:text-brown-600 transition-colors">
           {faq.q}
         </span>
-        <span className={`shrink-0 w-6 h-6 rounded-full border border-white/20 flex items-center justify-center
-          transition-transform duration-300 ease-spring text-cream-50/40
+        <span className={`shrink-0 w-6 h-6 rounded-full border border-brown-900/30 flex items-center justify-center
+          transition-transform duration-300 ease-spring text-brown-600
           ${open ? 'rotate-45' : ''}`}>
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
             <path d="M5 2v6M2 5h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
@@ -55,7 +55,7 @@ function FaqItem({ faq }) {
       <div
         className={`overflow-hidden transition-all duration-400 ease-spring ${open ? 'max-h-48 pb-5' : 'max-h-0'}`}
       >
-        <p className="font-body text-cream-50/55 text-base leading-relaxed pr-8">
+        <p className="font-body text-brown-600 text-base leading-relaxed pr-8">
           {faq.a}
         </p>
       </div>
@@ -103,7 +103,7 @@ export default function AskUsSection() {
     <section
       id="ask-us"
       ref={sectionRef}
-      className="py-24 md:py-32 px-6 bg-espresso"
+      className="py-24 md:py-32 px-6 bg-cream-50"
       aria-label="FAQ and contact"
     >
       <div className="max-w-5xl mx-auto">
@@ -111,15 +111,15 @@ export default function AskUsSection() {
         {/* Header */}
         <div ref={headRef} className="text-center mb-16">
           <div className="flex justify-center mb-4">
-            <span className="eyebrow">
+            <span className="eyebrow eyebrow--light">
               <svg width="6" height="6" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
               Got Questions?
             </span>
           </div>
-          <h2 className="font-display text-[clamp(2.8rem,6vw,4.5rem)] text-cream-50 leading-tight mb-4">
+          <h2 className="font-display text-[clamp(2.8rem,6vw,4.5rem)] text-brown-900 leading-tight mb-4">
             We're on WhatsApp
           </h2>
-          <p className="font-body text-lg text-cream-50/50 max-w-md mx-auto">
+          <p className="font-body text-lg text-brown-600 max-w-md mx-auto">
             Anything at all — machine advice, pod recommendations, delivery questions.
             We reply fast.
           </p>
@@ -129,7 +129,7 @@ export default function AskUsSection() {
 
           {/* FAQ */}
           <div>
-            <h3 className="font-ui text-xs uppercase tracking-widest text-cream-50/30 mb-6">
+            <h3 className="font-ui text-xs uppercase tracking-widest text-brown-600 mb-6">
               Frequently asked
             </h3>
             {FAQ.map((faq, i) => (
@@ -138,16 +138,16 @@ export default function AskUsSection() {
           </div>
 
           {/* Message form */}
-          <div className="card-outer-dark">
-            <div className="card-inner-dark p-6 md:p-8">
-              <h3 className="font-body text-2xl text-cream-50 mb-2">Send a message</h3>
-              <p className="font-body text-cream-50/50 text-base mb-6">
+          <div className="card-outer">
+            <div className="card-inner p-6 md:p-8">
+              <h3 className="font-body text-2xl text-brown-900 mb-2">Send a message</h3>
+              <p className="font-body text-brown-600 text-base mb-6">
                 Type your question below and we'll open WhatsApp with your message ready to send.
               </p>
 
               <form onSubmit={handleSend} className="space-y-4">
                 <div>
-                  <label htmlFor="ask-message" className="block font-ui text-xs text-cream-50/40 mb-2">
+                  <label htmlFor="ask-message" className="block font-ui text-sm text-brown-600 mb-2">
                     Your question
                   </label>
                   <textarea
@@ -157,13 +157,13 @@ export default function AskUsSection() {
                     onChange={e => setMessage(e.target.value)}
                     placeholder="e.g. Which machine is best for a family of four who love lattes?"
                     maxLength={500}
-                    className="w-full font-ui text-sm bg-white/5 border border-white/10 rounded-2xl px-4 py-3
-                      text-cream-50 placeholder-cream-50/25
+                    className="w-full font-ui text-sm bg-white border border-brown-900/20 rounded-2xl px-4 py-3
+                      text-brown-900 placeholder-brown-600/50
                       focus:border-amber-brand focus:ring-2 focus:ring-amber-brand/20 outline-none
                       transition-colors resize-none"
                     required
                   />
-                  <p className="mt-1 font-ui text-xs text-cream-50/25 text-right">
+                  <p className="mt-1 font-ui text-xs text-brown-600/80 text-right">
                     {message.length}/500
                   </p>
                 </div>
@@ -182,12 +182,12 @@ export default function AskUsSection() {
                 </button>
               </form>
 
-              <p className="mt-4 font-ui text-xs text-center text-cream-50/25">
+              <p className="mt-4 font-ui text-xs text-center text-brown-600">
                 +254 114 086 711 · Mon–Sun 8am–8pm
               </p>
 
               {/* Privacy note */}
-              <p className="mt-3 font-ui text-[11px] text-center text-cream-50/20 leading-relaxed">
+              <p className="mt-3 font-ui text-xs text-center text-brown-600/80 leading-relaxed">
                 Your message is sent directly via WhatsApp. We don't store it on our servers.{' '}
                 <Link to="/privacy-policy" className="underline hover:text-amber-brand transition-colors">
                   Privacy Policy

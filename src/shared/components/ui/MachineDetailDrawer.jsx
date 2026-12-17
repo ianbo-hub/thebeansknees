@@ -97,13 +97,13 @@ export default function MachineDetailDrawer({ machine, onClose }) {
           <div className="flex items-start gap-4 mb-6">
             {thumbUrl && (
               <div className="card-outer shrink-0 w-20">
-                <div className="card-inner p-1 aspect-square">
-                  <img src={thumbUrl} alt={machine.name} className="w-full h-full object-contain" />
+                <div className="card-inner p-1 aspect-square bg-white">
+                  <img src={thumbUrl} alt={machine.name} className="w-full h-full object-contain mix-blend-multiply" />
                 </div>
               </div>
             )}
             <div className="flex-1 pt-1">
-              <div className="eyebrow mb-2">Nescafé Dolce Gusto</div>
+              <div className="eyebrow eyebrow--light mb-2">Nescafé Dolce Gusto</div>
               <h2 className="font-body text-3xl font-semibold text-brown-900 leading-tight">
                 {machine.name}
               </h2>

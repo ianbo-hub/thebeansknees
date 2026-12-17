@@ -56,6 +56,16 @@ export function buildEnquiryUrl(productName) {
 }
 
 /**
+ * Build a WhatsApp URL asking to be told when a sold-out product is back.
+ * @param {string} productName
+ */
+export function buildNotifyUrl(productName) {
+  const safeName = sanitizeText(productName, 100)
+  const msg = `Hi Coffee Machines KE! The *${safeName}* shows as sold out. Please let me know when it's back in stock. Thank you! ☕`
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`
+}
+
+/**
  * Build a WhatsApp URL for a general question (e.g. from the AskUs form).
  * The message is sanitized before embedding.
  *

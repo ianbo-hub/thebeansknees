@@ -20,7 +20,7 @@ const BASE = `https://res.cloudinary.com/${CLOUD_NAME}/image`
  * @param {string} publicId  e.g. "thebeansknees/machines/mini-me"
  * @param {Object} opts
  */
-export function uploadUrl(publicId, { w = 600, h = 600, fit = 'pad', bg = 'f5efe3' } = {}) {
+export function uploadUrl(publicId, { w = 600, h = 600, fit = 'pad', bg = 'ffffff' } = {}) {
   if (!publicId) return null
   const t = `f_auto,q_auto,w_${w},h_${h},c_${fit},b_rgb:${bg}`
   return `${BASE}/upload/${t}/${publicId}`

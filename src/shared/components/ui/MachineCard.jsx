@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { useCart } from '../../../features/cart/CartContext'
 import { useToast } from '../../context/ToastContext'
-import { buildEnquiryUrl } from '../../../features/checkout/whatsapp'
+import { buildEnquiryUrl, buildNotifyUrl } from '../../../features/checkout/whatsapp'
 
-function SpecRow({ icon, label, value }) {
+function SpecRow({ label, value }) {
   if (!value) return null
   return (
-    <div className="flex items-center gap-2 text-xs text-brown-400 font-ui">
-      <span className="text-amber-brand">{icon}</span>
-      <span className="text-brown-300">{label}:</span>
-      <span className="font-medium text-brown-600">{value}</span>
+    <div className="font-ui">
+      <dt className="text-[10px] uppercase tracking-widest text-brown-600/70">{label}</dt>
+      <dd className="text-sm font-medium text-brown-900">{value}</dd>
     </div>
   )
 }
+
+const sentenceCase = (s = '') => s.charAt(0).toUpperCase() + s.slice(1)
 
 export default function MachineCard({ machine, onViewDetails }) {
   const { addItem, openCart } = useCart()
@@ -34,6 +35,11 @@ export default function MachineCard({ machine, onViewDetails }) {
     openCart()
   }
 
+  const handleNotify = (e) => {
+    e.stopPropagation()
+    window.open(buildNotifyUrl(machine.name), '_blank', 'noopener,noreferrer')
+  }
+
   const handleEnquire = (e) => {
     e.stopPropagation()
     window.open(buildEnquiryUrl(machine.name), '_blank', 'noopener,noreferrer')
@@ -53,15 +59,15 @@ export default function MachineCard({ machine, onViewDetails }) {
     >
       <div className="card-inner">
         {/* Image */}
-        <div className="relative overflow-hidden rounded-[calc(2rem-6px)] bg-cream-100 aspect-[4/3]">
+        <div className="relative overflow-hidden rounded-[calc(2rem-6px)] bg-white aspect-[4/3]">
           {!imgLoaded && <div className="absolute inset-0 skeleton" />}
           {machine.imageUrl && !imgErr ? (
             <img
               src={machine.imageUrl}
               alt={machine.name}
-              className={`w-full h-full object-contain p-4 transition-all duration-700 ease-spring
+              className={`w-full h-full object-contain p-4 mix-blend-multiply transition-all duration-700 ease-spring
                 group-hover:scale-105
-                ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+                ${imgLoaded ? (isSoldOut ? 'opacity-80' : 'opacity-100') : 'opacity-0'}`}
               onLoad={() => setImgLoaded(true)}
               onError={() => setImgErr(true)}
               loading="lazy"
@@ -81,24 +87,19 @@ export default function MachineCard({ machine, onViewDetails }) {
 
         {/* Content */}
         <div className="p-5">
-          <div className="eyebrow mb-3">
-            <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" fill="currentColor"/></svg>
-            Nescafé Dolce Gusto
-          </div>
-
           <h3 className="font-body text-2xl font-semibold text-brown-900 leading-tight mb-1">
             {machine.name}
           </h3>
-          <p className="font-body italic text-brown-400 text-base mb-4 leading-snug">
-            {machine.tagline}
+          <p className="font-body italic text-brown-600 text-base mb-4 leading-snug">
+            {sentenceCase(machine.tagline)}
           </p>
 
-          <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 border-t border-cream-200 pt-4">
-            <SpecRow icon="⚡" label="Pressure"  value={machine.bar_pressure} />
-            <SpecRow icon="💧" label="Tank"      value={machine.tank_litres} />
-            <SpecRow icon="⚙️" label="Wattage"   value={machine.wattage} />
-            <SpecRow icon="📐" label="Size"      value={machine.dimensions_cm} />
-          </div>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 mb-4 border-t border-cream-200 pt-4">
+            <SpecRow label="Pressure" value={machine.bar_pressure} />
+            <SpecRow label="Tank"     value={machine.tank_litres} />
+            <SpecRow label="Wattage"  value={machine.wattage} />
+            <SpecRow label="Size"     value={machine.dimensions_cm} />
+          </dl>
 
           <div className="mb-4">
             {hasPrice ? (
@@ -106,20 +107,28 @@ export default function MachineCard({ machine, onViewDetails }) {
                 KES {machine.price_kes.toLocaleString()}
               </span>
             ) : (
-              <span className="font-ui text-sm text-brown-300 italic">Price on enquiry</span>
+              <span className="font-ui text-sm text-brown-600 italic">Price on enquiry</span>
             )}
           </div>
 
           <div className="flex gap-2">
-            {!isSoldOut && (
+            {isSoldOut ? (
+              <button
+                onClick={handleNotify}
+                className="flex-1 flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-full
+                  border border-brown-900/70 text-brown-900 font-ui text-sm font-medium
+                  hover:bg-brown-900 hover:text-cream-50 active:scale-[0.98]
+                  transition-all duration-300 ease-spring"
+              >
+                Notify me when back
+              </button>
+            ) : (
               <button
                 onClick={handleAdd}
-                disabled={isSoldOut}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-full
+                className="flex-1 flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-full
                   bg-brown-900 text-cream-50 font-ui text-sm font-medium
                   hover:bg-brown-600 active:scale-[0.98]
-                  transition-all duration-300 ease-spring
-                  disabled:opacity-40 disabled:cursor-not-allowed"
+                  transition-all duration-300 ease-spring"
               >
                 Add to cart
                 <span className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-xs">+</span>
@@ -127,8 +136,8 @@ export default function MachineCard({ machine, onViewDetails }) {
             )}
             <button
               onClick={handleEnquire}
-              className="flex items-center justify-center px-4 py-2.5 rounded-full
-                border border-brown-200 text-brown-600 font-ui text-sm
+              className="flex items-center justify-center w-11 min-h-[44px] rounded-full
+                border border-brown-400/50 text-brown-600 font-ui text-sm
                 hover:border-amber-brand hover:text-amber-brand
                 active:scale-[0.98]
                 transition-all duration-300 ease-spring"
@@ -142,7 +151,7 @@ export default function MachineCard({ machine, onViewDetails }) {
 
           <button
             onClick={() => onViewDetails?.(machine)}
-            className="mt-3 w-full text-center font-ui text-xs text-brown-300 hover:text-amber-brand transition-colors"
+            className="mt-2 w-full min-h-[40px] text-center font-ui text-sm text-brown-600 underline-offset-4 hover:underline hover:text-brown-900 transition-colors"
           >
             View full specs →
           </button>

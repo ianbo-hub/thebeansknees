@@ -46,14 +46,14 @@ export default function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-label="Cookie and storage notice"
-      className="fixed bottom-0 left-0 right-0 z-[300] p-3 sm:p-6
+      className="fixed bottom-0 left-0 right-0 sm:right-auto sm:max-w-md z-[300] p-3 sm:p-5
         animate-slideUp"
     >
-      <div className="max-w-2xl mx-auto card-outer">
+      <div className="card-outer">
         <div className="card-inner px-4 py-3 sm:px-6 sm:py-5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
+          <div className="flex flex-col items-start gap-2 sm:gap-3">
             {/* Icon */}
-            <span className="hidden sm:inline shrink-0 text-2xl" aria-hidden="true">🍪</span>
+            
 
             {/* Text */}
             <div className="flex-1 min-w-0">
@@ -77,7 +77,7 @@ export default function CookieBanner() {
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+            <div className="flex items-center gap-2 shrink-0 self-end">
               <button
                 onClick={handleDecline}
                 className="font-ui text-xs text-brown-400 hover:text-brown-600 px-4 min-h-[44px]

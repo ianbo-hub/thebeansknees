@@ -59,14 +59,14 @@ export default function PodsSection({ pods, loading }) {
         {/* Header + filters */}
         <div ref={headRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-lg">
-            <div className="eyebrow mb-4">
+            <div className="eyebrow eyebrow--light mb-4">
               <svg width="6" height="6" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" fill="currentColor"/></svg>
               The Pods
             </div>
             <h2 className="font-display text-[clamp(2.8rem,6vw,4.5rem)] leading-tight text-brown-900 mb-3">
               Every sip, a story
             </h2>
-            <p className="font-body text-lg text-brown-400 leading-relaxed">
+            <p className="font-body text-lg text-brown-600 leading-relaxed">
               Six flavours, from bold Americano to creamy Latte Macchiato —
               and two Starbucks Reserve blends.
             </p>
@@ -102,7 +102,9 @@ export default function PodsSection({ pods, loading }) {
           ) : filtered.length === 0 ? (
             <EmptyPods />
           ) : (
-            filtered.map(pod => (
+            [...filtered]
+              .sort((a, b) => (a.status === 'sold_out') - (b.status === 'sold_out'))
+              .map(pod => (
               <PodCard key={pod.id} pod={pod} />
             ))
           )}
@@ -110,7 +112,7 @@ export default function PodsSection({ pods, loading }) {
 
         {/* Price note */}
         {!loading && filtered.length > 0 && (
-          <p className="mt-8 text-center font-ui text-xs text-brown-300">
+          <p className="mt-8 text-center font-ui text-sm text-brown-600">
             Compatible with all Dolce Gusto machines
           </p>
         )}

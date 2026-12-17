@@ -36,20 +36,20 @@ const PROMISES = [
 
 function TestimonialCard({ quote, handle, date }) {
   return (
-    <div className="card-outer-dark">
-      <div className="card-inner-dark p-6 flex flex-col gap-5">
+    <div className="card-outer-dark h-full">
+      <div className="card-inner-dark p-6 flex flex-col gap-5 h-full">
         {/* Big open-quote mark */}
-        <span className="font-display text-5xl leading-none text-amber-brand/40 select-none" aria-hidden="true">
-          "
+        <span className="font-body text-6xl leading-none text-amber-brand/70 select-none" aria-hidden="true">
+          &ldquo;
         </span>
 
         {/* Review text */}
-        <p className="font-body text-xl text-cream-50 leading-relaxed -mt-3">
+        <p className="font-body text-xl text-cream-50 leading-relaxed -mt-3 flex-1">
           {quote}
         </p>
 
         {/* Divider */}
-        <div className="border-t border-white/8" />
+        <div className="border-t border-white/15" />
 
         {/* Reviewer */}
         <div className="flex items-center gap-3">
@@ -61,7 +61,7 @@ function TestimonialCard({ quote, handle, date }) {
           </div>
           <div>
             <p className="font-ui text-sm font-medium text-cream-50">@{handle}</p>
-            <p className="font-ui text-xs text-cream-50/30">{date}</p>
+            <p className="font-ui text-xs text-cream-50/60">{date}</p>
           </div>
           {/* Instagram source badge */}
           <div className="ml-auto">
@@ -161,10 +161,10 @@ export default function ReviewsSection() {
               <span
                 key={p.label}
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full
-                  bg-white/5 border border-white/10
-                  font-ui text-xs font-medium text-cream-50/70"
+                  bg-white/10 border border-white/15
+                  font-ui text-sm font-medium text-cream-50/90"
               >
-                <span className="text-amber-brand text-[10px]">{p.icon}</span>
+                <span className="text-amber-brand text-xs">{p.icon}</span>
                 {p.label}
               </span>
             ))}
@@ -214,7 +214,7 @@ export default function ReviewsSection() {
                 →
               </span>
             </a>
-            <p className="mt-4 font-ui text-xs text-cream-50/30">
+            <p className="mt-4 font-ui text-xs text-cream-50/60">
               We only publish with your explicit consent.
             </p>
           </div>

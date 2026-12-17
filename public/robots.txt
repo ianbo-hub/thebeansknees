@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thebeansknees.netlify.app/sitemap.xml
+Sitemap: https://coffeemachineske.netlify.app/sitemap.xml

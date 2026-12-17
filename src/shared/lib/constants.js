@@ -10,7 +10,7 @@ export const CONSENT_KEY   = 'tbk-cookie-consent'
 export const API_TIMEOUT   = 8_000   // ms — AbortSignal.timeout
 export const CART_DEBOUNCE = 300     // ms — localStorage write debounce
 
-export const SITE_URL      = 'https://thebeansknees.netlify.app'
+export const SITE_URL      = 'https://coffeemachineske.netlify.app'
 export const SITE_NAME     = 'Coffee Machines KE'
 export const WA_DISPLAY    = '+254 114 086 711'
 export const WA_HOURS      = 'Mon–Sun 8am–8pm'

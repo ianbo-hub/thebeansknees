@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Shop */}
           <div>
-            <h3 className="font-ui text-xs uppercase tracking-widest text-cream-200/50 mb-4">Shop</h3>
+            <h3 className="font-ui text-xs uppercase tracking-widest text-cream-200/75 mb-4">Shop</h3>
             <ul>
               {[
                 { label: 'Machines',           href: '#machines' },
@@ -78,7 +78,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
+                    className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/80 hover:text-cream-50 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -89,7 +89,7 @@ export default function Footer() {
 
           {/* Info */}
           <div>
-            <h3 className="font-ui text-xs uppercase tracking-widest text-cream-200/50 mb-4">Info</h3>
+            <h3 className="font-ui text-xs uppercase tracking-widest text-cream-200/75 mb-4">Info</h3>
             <ul>
               {[
                 { label: 'How to order', href: '#ask-us' },
@@ -99,7 +99,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
+                    className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/80 hover:text-cream-50 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -109,7 +109,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/privacy-policy.html"
-                  className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
+                  className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/80 hover:text-cream-50 transition-colors"
                 >
                   Privacy Policy
                 </a>
@@ -117,14 +117,14 @@ export default function Footer() {
               <li>
                 <a
                   href="/terms.html"
-                  className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
+                  className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/80 hover:text-cream-50 transition-colors"
                 >
                   Terms &amp; Conditions
                 </a>
               </li>
             </ul>
             <div className="mt-6">
-              <p className="font-ui text-xs text-cream-200/40 leading-relaxed">
+              <p className="font-ui text-xs text-cream-200/70 leading-relaxed">
                 Nairobi, Kenya<br/>
                 Delivery across all 17 sub-counties
               </p>
@@ -134,10 +134,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="font-ui text-xs text-cream-200/30">
+          <p className="font-ui text-xs text-cream-200/65">
             © {year} Coffee Machines KE. All rights reserved.
           </p>
-          <p className="font-ui text-xs text-cream-200/30 text-center sm:text-right">
+          <p className="font-ui text-xs text-cream-200/65 text-center sm:text-right">
             Nescafé® and Dolce Gusto® are registered trademarks of Nestlé S.A.
             Starbucks® is a registered trademark. Coffee Machines KE is an independent retailer.
           </p>

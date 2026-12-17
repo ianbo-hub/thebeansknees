@@ -11,9 +11,9 @@ function CartItemRow({ item }) {
 
   return (
     <div className="flex items-center gap-3 py-4 border-b border-cream-200 last:border-0">
-      <div className="w-12 h-12 rounded-xl bg-cream-100 shrink-0 overflow-hidden">
+      <div className="w-12 h-12 rounded-xl bg-white shrink-0 overflow-hidden">
         {item.imageUrl ? (
-          <img src={item.imageUrl} alt={item.name} className="w-full h-full object-contain p-1" />
+          <img src={item.imageUrl} alt={item.name} className="w-full h-full object-contain p-1 mix-blend-multiply" />
         ) : (
           <div className="w-full h-full flex items-center justify-center font-display text-lg text-brown-300">
             {item.name[0]}

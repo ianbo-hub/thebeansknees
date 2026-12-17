@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useCart } from '../../../features/cart/CartContext'
 import { useToast } from '../../context/ToastContext'
+import { buildNotifyUrl } from '../../../features/checkout/whatsapp'
 
 function IntensityBar({ value, max = 10 }) {
   if (!value) return null
   return (
     <div className="flex items-center gap-1.5">
-      <span className="font-ui text-[10px] uppercase tracking-widest text-brown-300">Intensity</span>
+      <span className="font-ui text-[10px] uppercase tracking-widest text-brown-600">Intensity</span>
       <div className="flex gap-[3px]" aria-label={`Intensity ${value} of ${max}`}>
         {Array.from({ length: max }).map((_, i) => (
           <span
@@ -50,15 +51,15 @@ export default function PodCard({ pod }) {
     <article className="card-outer group">
       <div className="card-inner">
         {/* Image */}
-        <div className="relative overflow-hidden rounded-[calc(2rem-6px)] bg-cream-100 aspect-square">
+        <div className="relative overflow-hidden rounded-[calc(2rem-6px)] bg-white aspect-square">
           {!imgLoaded && <div className="absolute inset-0 skeleton" />}
           {pod.imageUrl && !imgErr ? (
             <img
               src={pod.imageUrl}
               alt={pod.name}
-              className={`w-full h-full object-contain p-3 transition-all duration-700 ease-spring
+              className={`w-full h-full object-contain p-3 mix-blend-multiply transition-all duration-700 ease-spring
                 group-hover:scale-105
-                ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+                ${imgLoaded ? (isSoldOut ? 'opacity-80' : 'opacity-100') : 'opacity-0'}`}
               onLoad={() => setImgLoaded(true)}
               onError={() => setImgErr(true)}
               loading="lazy"
@@ -76,17 +77,15 @@ export default function PodCard({ pod }) {
           )}
 
           {isSoldOut && (
-            <div className="absolute inset-0 bg-cream-0/70 backdrop-blur-[2px] flex items-center justify-center rounded-[calc(2rem-6px)]">
-              <span className="bg-brown-900/80 text-cream-50 text-[10px] font-ui font-medium uppercase tracking-widest px-3 py-1 rounded-full">
-                Sold Out
-              </span>
+            <div className="absolute top-2 right-2 bg-brown-900/85 text-cream-50 text-[10px] font-ui font-medium uppercase tracking-widest px-2.5 py-1 rounded-full">
+              Sold Out
             </div>
           )}
         </div>
 
         {/* Content */}
         <div className="p-4">
-          <p className="font-ui text-[10px] uppercase tracking-widest text-brown-300 mb-1">
+          <p className="font-ui text-[10px] uppercase tracking-widest text-brown-600/80 mb-1">
             {pod.brand}
           </p>
 
@@ -94,14 +93,14 @@ export default function PodCard({ pod }) {
             {pod.name}
           </h3>
 
-          <p className="font-body italic text-brown-400 text-sm leading-snug mb-3 line-clamp-2">
+          <p className="font-body italic text-brown-600 text-sm leading-snug mb-3 line-clamp-2">
             {pod.flavour_notes}
           </p>
 
           <div className="mb-3 space-y-1.5">
             <IntensityBar value={pod.intensity} />
             {pod.servings && (
-              <p className="font-ui text-[10px] text-brown-300">
+              <p className="font-ui text-[11px] text-brown-600/80">
                 {pod.caps_total} capsules
                 {pod.servings && pod.servings !== pod.caps_total && ` · ${pod.servings} drinks`}
               </p>
@@ -112,10 +111,23 @@ export default function PodCard({ pod }) {
             <span className="font-body text-xl font-semibold text-brown-900">
               KES {(pod.price_kes || 2000).toLocaleString()}
             </span>
+            {isSoldOut ? (
+              <a
+                href={buildNotifyUrl(pod.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-4 min-h-[40px] rounded-full font-ui text-sm font-medium
+                  border border-brown-900/70 text-brown-900 hover:bg-brown-900 hover:text-cream-50
+                  active:scale-[0.97] transition-all duration-300 ease-spring"
+                aria-label={`Get notified when ${pod.name} is back in stock`}
+              >
+                Notify me
+              </a>
+            ) : (
             <button
               onClick={handleAdd}
-              disabled={isSoldOut || adding}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-full font-ui text-sm font-medium
+              disabled={adding}
+              className={`flex items-center gap-1.5 px-4 min-h-[40px] rounded-full font-ui text-sm font-medium
                 transition-all duration-300 ease-spring active:scale-[0.97]
                 disabled:opacity-40 disabled:cursor-not-allowed
                 ${adding
@@ -135,6 +147,7 @@ export default function PodCard({ pod }) {
               )}
               {adding ? 'Added!' : 'Add'}
             </button>
+            )}
           </div>
         </div>
       </div>
