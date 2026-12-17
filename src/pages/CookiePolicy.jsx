@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import SEO from '../seo/SEO'
 
 /**
- * Cookie Policy — The Beans Knees
+ * Cookie Policy — Coffee Machines KE
  * Last reviewed: November 2026
  */
 
@@ -16,7 +16,7 @@ export default function CookiePolicy() {
     <>
       <SEO
         title="Cookie Policy"
-        description="How The Beans Knees uses cookies and browser storage on this website."
+        description="How Coffee Machines KE uses cookies and browser storage on this website."
         path="/cookie-policy"
       />
 

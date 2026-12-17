@@ -37,8 +37,8 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden"
-      aria-label="Hero — The Beans Knees"
+      className="relative min-h-[calc(100dvh-50px)] flex flex-col items-center justify-center overflow-hidden"
+      aria-label="Hero — Coffee Machines KE"
     >
       {/* Video background */}
       <video
@@ -48,7 +48,8 @@ export default function Hero() {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
+        poster="/hero-poster.jpg"
         aria-hidden="true"
       >
         <source src="/hero.mp4" type="video/mp4" />
@@ -60,9 +61,9 @@ export default function Hero() {
         style={{
           background: `
             linear-gradient(180deg,
-              rgba(26,14,5,0.55) 0%,
-              rgba(26,14,5,0.35) 50%,
-              rgba(26,14,5,0.65) 100%
+              rgba(26,14,5,0.62) 0%,
+              rgba(26,14,5,0.52) 50%,
+              rgba(26,14,5,0.72) 100%
             )
           `,
         }}
@@ -70,7 +71,7 @@ export default function Hero() {
       />
 
       {/* Decorative circles */}
-      <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full border border-white/8 pointer-events-none z-[2]" aria-hidden="true" />
+      <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full border border-white/10 pointer-events-none z-[2]" aria-hidden="true" />
       <div className="absolute bottom-1/3 left-1/5 w-96 h-96 rounded-full border border-white/5 pointer-events-none z-[2]" aria-hidden="true" />
 
       {/* Content */}
@@ -90,7 +91,7 @@ export default function Hero() {
           className="font-display text-[clamp(3.5rem,10vw,8rem)] leading-[0.95] text-cream-50 mb-6"
           style={{ opacity: 0 }}
         >
-          Life's too short<br />
+          Life's too short{' '}<br />
           <em className="font-body italic font-light text-amber-brand not-italic">
             for bad coffee.
           </em>
@@ -99,10 +100,10 @@ export default function Hero() {
         {/* Subtitle */}
         <p
           ref={subRef}
-          className="font-body text-[clamp(1.1rem,2.5vw,1.4rem)] text-cream-50/80 leading-relaxed max-w-xl mx-auto mb-10"
+          className="font-body text-[clamp(1.1rem,2.5vw,1.4rem)] text-cream-50/90 leading-relaxed max-w-xl mx-auto mb-10"
           style={{ opacity: 0 }}
         >
-          Shop Nescafé Dolce Gusto machines and pods in Nairobi.
+          Shop Nescafé Dolce Gusto machines and pods in Nairobi.{' '}
           <br className="hidden md:block" />
           WhatsApp us — we'll deliver to your door.
         </p>

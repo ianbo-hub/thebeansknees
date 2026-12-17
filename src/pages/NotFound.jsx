@@ -6,6 +6,7 @@ export default function NotFound() {
       <SEO title="Page Not Found" description="The page you're looking for doesn't exist." />
 
       <main
+        id="main-content"
         className="min-h-[70dvh] bg-cream-50 flex flex-col items-center justify-center px-6 text-center"
         aria-label="Page not found"
       >

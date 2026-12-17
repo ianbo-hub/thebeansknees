@@ -46,21 +46,20 @@ export default function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-label="Cookie and storage notice"
-      className="fixed bottom-0 left-0 right-0 z-[300] p-4 sm:p-6
+      className="fixed bottom-0 left-0 right-0 z-[300] p-3 sm:p-6
         animate-slideUp"
     >
       <div className="max-w-2xl mx-auto card-outer">
-        <div className="card-inner px-5 py-4 sm:px-6 sm:py-5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div className="card-inner px-4 py-3 sm:px-6 sm:py-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
             {/* Icon */}
-            <span className="shrink-0 text-2xl" aria-hidden="true">🍪</span>
+            <span className="hidden sm:inline shrink-0 text-2xl" aria-hidden="true">🍪</span>
 
             {/* Text */}
             <div className="flex-1 min-w-0">
-              <p className="font-ui text-sm text-brown-900 leading-relaxed">
-                We use your browser's local storage to remember your cart between visits.
-                We also load fonts from Google Fonts and images from Cloudinary.
-                By using this site you agree to our{' '}
+              <p className="font-ui text-[13px] sm:text-sm text-brown-900 leading-snug sm:leading-relaxed">
+                We save your cart in your browser and load fonts and images from
+                Google Fonts and Cloudinary. By using this site you agree to our{' '}
                 <Link
                   to="/privacy-policy"
                   className="underline text-amber-brand hover:text-brown-900 transition-colors"
@@ -81,14 +80,14 @@ export default function CookieBanner() {
             <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
               <button
                 onClick={handleDecline}
-                className="font-ui text-xs text-brown-300 hover:text-brown-600 px-3 py-1.5
+                className="font-ui text-xs text-brown-400 hover:text-brown-600 px-4 min-h-[44px]
                   transition-colors rounded-full hover:bg-cream-100"
               >
                 Decline
               </button>
               <button
                 onClick={handleAccept}
-                className="font-ui text-xs font-medium px-4 py-2 rounded-full
+                className="font-ui text-xs font-medium px-5 min-h-[44px] rounded-full
                   bg-brown-900 text-cream-50 hover:bg-brown-600
                   active:scale-[0.97] transition-all duration-200"
               >

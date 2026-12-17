@@ -179,6 +179,19 @@ body::after {
   }
 }
 
+/* ─── Trust banner (marquee) — static & wrapped when motion is reduced ─── */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    width: 100% !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .marquee-track .marquee-dup { display: none; }
+}
+
 /* ─── Cart Drawer Overlay ─── */
 .cart-overlay {
   background: rgba(30,15,5,0.5);

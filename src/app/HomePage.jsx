@@ -1,6 +1,7 @@
 import SEO from '../seo/SEO'
 import ProductSchema from '../seo/ProductSchema'
 import Hero from '../sections/Hero'
+import TrustBanner from '../sections/TrustBanner'
 import MachinesSection from '../sections/MachinesSection'
 import PodsSection from '../sections/PodsSection'
 import ReviewsSection from '../sections/ReviewsSection'
@@ -28,6 +29,7 @@ export default function HomePage() {
       )}
       <main id="main-content">
         <Hero />
+        <TrustBanner />
         <MachinesSection
           machines={data?.machines}
           loading={loading}

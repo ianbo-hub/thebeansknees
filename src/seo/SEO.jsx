@@ -8,6 +8,9 @@ const JSON_LD_LOCAL_BUSINESS = {
   name:          SITE_NAME,
   description:   'Nairobi retailer of Nescafé Dolce Gusto coffee machines and pods',
   url:           SITE_URL,
+  logo:          `${SITE_URL}/logo.png`,
+  image:         `${SITE_URL}/og-image.jpg`,
+  sameAs:        ['https://www.instagram.com/coffee_machines_ke'],
   telephone:     '+254114086711',
   areaServed:    { '@type': 'City', name: 'Nairobi', addressCountry: 'KE' },
   address: {

@@ -10,7 +10,12 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <h2 className="font-display text-3xl text-cream-50 mb-3">The Beans Knees</h2>
+            <h2 className="mb-3">
+              <a href="/" className="inline-flex items-center gap-3" aria-label="Coffee Machines KE home">
+                <img src="/logo.png" alt="" width="56" height="56" className="w-14 h-14 rounded-full" />
+                <span className="font-display text-3xl text-cream-50">Coffee Machines KE</span>
+              </a>
+            </h2>
             <p className="font-body text-base text-cream-200/70 leading-relaxed mb-5">
               Nairobi's home for Nescafé Dolce Gusto. Premium machines and pods, delivered to your door.
             </p>
@@ -19,7 +24,7 @@ export default function Footer() {
                 href="https://wa.me/254114086711"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-whatsapp text-white font-ui text-sm font-medium
+                className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full bg-whatsapp text-white font-ui text-sm font-medium
                   hover:opacity-90 transition-opacity"
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -33,7 +38,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow us on Instagram"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-cream-200
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 text-cream-200
                   hover:bg-white/20 hover:text-cream-50 transition-all duration-200"
               >
                 <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true">
@@ -48,7 +53,7 @@ export default function Footer() {
           {/* Shop */}
           <div>
             <h3 className="font-ui text-xs uppercase tracking-widest text-cream-200/50 mb-4">Shop</h3>
-            <ul className="space-y-2.5">
+            <ul>
               {[
                 { label: 'Machines',           href: '#machines' },
                 { label: 'Pods',               href: '#pods' },
@@ -59,7 +64,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
+                    className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -71,7 +76,7 @@ export default function Footer() {
           {/* Info */}
           <div>
             <h3 className="font-ui text-xs uppercase tracking-widest text-cream-200/50 mb-4">Info</h3>
-            <ul className="space-y-2.5">
+            <ul>
               {[
                 { label: 'How to order', href: '#ask-us' },
                 { label: 'Reviews',     href: '#reviews' },
@@ -80,7 +85,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
+                    className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -90,7 +95,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/privacy-policy.html"
-                  className="font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
+                  className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
                 >
                   Privacy Policy
                 </a>
@@ -98,7 +103,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/terms.html"
-                  className="font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
+                  className="inline-flex items-center min-h-[44px] font-ui text-sm text-cream-200/60 hover:text-cream-50 transition-colors"
                 >
                   Terms &amp; Conditions
                 </a>
@@ -116,11 +121,11 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-ui text-xs text-cream-200/30">
-            © {year} The Beans Knees. All rights reserved.
+            © {year} Coffee Machines KE. All rights reserved.
           </p>
           <p className="font-ui text-xs text-cream-200/30 text-center sm:text-right">
             Nescafé® and Dolce Gusto® are registered trademarks of Nestlé S.A.
-            Starbucks® is a registered trademark. The Beans Knees is an independent retailer.
+            Starbucks® is a registered trademark. Coffee Machines KE is an independent retailer.
           </p>
         </div>
       </div>

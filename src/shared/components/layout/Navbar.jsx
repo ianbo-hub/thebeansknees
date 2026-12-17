@@ -38,16 +38,25 @@ export default function Navbar() {
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-5 px-4 transition-all duration-500 ease-spring">
         <nav
           className={`navbar-glass rounded-full flex items-center gap-1 transition-all duration-500 ease-spring
-            ${scrolled ? 'px-3 py-2 shadow-lg shadow-brown-900/10' : 'px-4 py-3'}`}
+            ${scrolled ? 'px-3 py-1 shadow-lg shadow-brown-900/10' : 'px-4 py-1.5'}`}
           aria-label="Main navigation"
         >
           {/* Brand */}
           <a
             href="/"
-            className="font-display text-xl text-brown-900 tracking-wide mr-4 select-none"
-            aria-label="The Beans Knees home"
+            className="flex items-center gap-2.5 min-h-[44px] mr-3 select-none"
+            aria-label="Coffee Machines KE home"
           >
-            The Beans Knees
+            <img
+              src="/logo.png"
+              alt=""
+              width="36"
+              height="36"
+              className="w-9 h-9 rounded-full shrink-0"
+            />
+            <span className="font-display text-lg md:text-xl text-brown-900 tracking-wide whitespace-nowrap max-[359px]:hidden">
+              Coffee Machines KE
+            </span>
           </a>
 
           {/* Desktop links */}
@@ -56,7 +65,7 @@ export default function Navbar() {
               <button
                 key={link.label}
                 onClick={() => handleNavClick(link.href)}
-                className="font-ui text-sm text-brown-600 hover:text-brown-900 px-3 py-1.5 rounded-full
+                className="font-ui text-sm text-brown-600 hover:text-brown-900 px-3 min-h-[44px] rounded-full
                   hover:bg-brown-900/5 active:scale-[0.97]
                   transition-all duration-200"
               >
@@ -68,7 +77,7 @@ export default function Navbar() {
           {/* Cart button */}
           <button
             onClick={openCart}
-            className="relative ml-3 flex items-center gap-1.5 px-3.5 py-2 rounded-full
+            className="relative ml-2 flex items-center justify-center gap-1.5 px-3.5 min-h-[44px] min-w-[44px] rounded-full
               bg-brown-900 text-cream-50 font-ui text-sm
               hover:bg-brown-600 active:scale-[0.97]
               transition-all duration-300 ease-spring"
@@ -91,7 +100,7 @@ export default function Navbar() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setMenuOpen(v => !v)}
-            className="md:hidden ml-2 w-9 h-9 rounded-full flex flex-col items-center justify-center gap-1.5
+            className="md:hidden ml-1 w-11 h-11 rounded-full flex flex-col items-center justify-center gap-1.5
               bg-cream-100 hover:bg-cream-200 transition-colors"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}

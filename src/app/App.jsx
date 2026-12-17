@@ -17,6 +17,16 @@ export default function App() {
     <HelmetProvider>
       <Providers>
         <ErrorBoundary>
+          {/* Skip link — first focusable element, visible on keyboard focus */}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[400]
+              focus:px-5 focus:py-3 focus:rounded-full focus:bg-brown-900 focus:text-cream-50
+              focus:font-ui focus:text-sm"
+          >
+            Skip to content
+          </a>
+
           {/* Site shell — shared across all routes */}
           <Navbar />
           <CartDrawer />

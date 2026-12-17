@@ -19,6 +19,7 @@ export default function ProductSchema({ machines = [], pods = [] }) {
           name: m.name,
           description: m.tagline,
           brand: { '@type': 'Brand', name: 'Nescafé Dolce Gusto' },
+          image: m.imageUrl || undefined,
           url: `${SITE_URL}/#machines`,
           ...(m.price_kes ? {
             offers: {
@@ -28,7 +29,7 @@ export default function ProductSchema({ machines = [], pods = [] }) {
               availability: m.status === 'sold_out'
                 ? 'https://schema.org/OutOfStock'
                 : 'https://schema.org/InStock',
-              seller: { '@type': 'Organization', name: 'The Beans Knees' },
+              seller: { '@type': 'Organization', name: 'Coffee Machines KE' },
             },
           } : {}),
         },
@@ -41,6 +42,7 @@ export default function ProductSchema({ machines = [], pods = [] }) {
           name: p.name,
           description: p.flavour_notes,
           brand: { '@type': 'Brand', name: p.brand || 'Nescafé Dolce Gusto' },
+          image: p.imageUrl || undefined,
           url: `${SITE_URL}/#pods`,
           ...(p.price_kes ? {
             offers: {
@@ -50,7 +52,7 @@ export default function ProductSchema({ machines = [], pods = [] }) {
               availability: p.status === 'sold_out'
                 ? 'https://schema.org/OutOfStock'
                 : 'https://schema.org/InStock',
-              seller: { '@type': 'Organization', name: 'The Beans Knees' },
+              seller: { '@type': 'Organization', name: 'Coffee Machines KE' },
             },
           } : {}),
         },
@@ -60,7 +62,7 @@ export default function ProductSchema({ machines = [], pods = [] }) {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: 'The Beans Knees — Dolce Gusto Machines & Pods',
+      name: 'Coffee Machines KE — Dolce Gusto Machines & Pods',
       numberOfItems: productItems.length,
       itemListElement: productItems,
     }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import SEO from '../seo/SEO'
 
 /**
- * Privacy Policy — The Beans Knees
+ * Privacy Policy — Coffee Machines KE
  * Last reviewed: November 2026
  *
  * This site:
@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
     <>
       <SEO
         title="Privacy Policy"
-        description="How The Beans Knees collects, uses, and protects your personal data."
+        description="How Coffee Machines KE collects, uses, and protects your personal data."
         path="/privacy-policy"
       />
 
@@ -62,7 +62,7 @@ export default function PrivacyPolicy() {
             <section>
               <h2 className="font-ui font-semibold text-xl text-brown-900 mb-3">1. Who we are</h2>
               <p>
-                The Beans Knees is a Nairobi-based retailer of Nescafé Dolce Gusto coffee
+                Coffee Machines KE is a Nairobi-based retailer of Nescafé Dolce Gusto coffee
                 machines and pods. We operate this website to let you browse our products
                 and place orders via WhatsApp.
               </p>

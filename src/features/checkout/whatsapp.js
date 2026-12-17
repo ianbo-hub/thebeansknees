@@ -30,7 +30,7 @@ export function buildOrderUrl(items, delivery = {}) {
   ].filter(Boolean).join('\n')
 
   const msg = [
-    `Hi The Beans Knees! I'd like to place an order:`,
+    `Hi Coffee Machines KE! I'd like to place an order:`,
     ``,
     `*ORDER SUMMARY*`,
     lines,
@@ -51,7 +51,7 @@ export function buildOrderUrl(items, delivery = {}) {
  */
 export function buildEnquiryUrl(productName) {
   const safeName = sanitizeText(productName, 100)
-  const msg = `Hi The Beans Knees! I'd like to enquire about the *${safeName}*. Could you tell me more about pricing and availability? Thank you! ☕`
+  const msg = `Hi Coffee Machines KE! I'd like to enquire about the *${safeName}*. Could you tell me more about pricing and availability? Thank you! ☕`
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`
 }
 
@@ -64,7 +64,7 @@ export function buildEnquiryUrl(productName) {
 export function buildGeneralUrl(message = '') {
   const safeMessage = sanitizeText(message, 500)
   const prefix = safeMessage
-    ? `Hi The Beans Knees! I have a question: ${safeMessage}`
-    : `Hi The Beans Knees! I'd like to get in touch.`
+    ? `Hi Coffee Machines KE! I have a question: ${safeMessage}`
+    : `Hi Coffee Machines KE! I'd like to get in touch.`
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(prefix)}`
 }
