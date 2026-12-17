@@ -4,7 +4,7 @@
  * ┌─────────────────────────────────────────────────────────────────────┐
  * │  DATA FLOW                                                          │
  * │                                                                     │
- * │  Browser  ──GET /api/products──▶  Netlify CDN (s-maxage 5 min)     │
+ * │  Browser  ──GET /api/products──▶  Netlify CDN (s-maxage 30 sec)    │
  * │                                         │ (cache miss)              │
  * │                                         ▼                           │
  * │                                   This function                     │
@@ -29,7 +29,7 @@
  *   Responds with 429 + Retry-After on breach.
  *
  * Scalability:
- *   CDN cache (s-maxage=300) absorbs all traffic at scale.
+ *   CDN cache (s-maxage=30) absorbs traffic spikes.
  *   Swap only this file to migrate from Sheets to a real DB.
  */
 
@@ -137,7 +137,9 @@ export const handler = async (event) => {
 
   const responseHeaders = {
     ...corsHeaders,
-    'Cache-Control':             's-maxage=300, max-age=0',
+    // 30s CDN cache: sheet edits show up within ~30s, while repeat visitors
+    // still don't hammer the Google Sheets API quota.
+    'Cache-Control':             'public, s-maxage=30, max-age=0, must-revalidate',
     'X-RateLimit-Limit':         String(RATE_LIMIT),
     'X-RateLimit-Remaining':     String(rl.remaining),
   }
@@ -189,7 +191,8 @@ export const handler = async (event) => {
 
     return {
       statusCode: 502,
-      headers: responseHeaders,
+      // Never let the CDN cache an error response
+      headers: { ...responseHeaders, 'Cache-Control': 'no-store' },
       body: JSON.stringify({
         error:   'Failed to fetch from Google Sheets',
         details: err.message,

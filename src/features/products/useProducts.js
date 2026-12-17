@@ -3,8 +3,10 @@ import { productImageUrl } from '../../shared/lib/cloudinary'
 import { fetchProducts } from './api'
 import { FALLBACK_MACHINES, FALLBACK_PODS } from './fallback'
 
-/* ─── In-memory cache — survives re-renders, cleared on hard refresh ─── */
+/* ─── In-memory cache — expires after 30s so sheet edits are picked up ─── */
+const CACHE_TTL = 30_000
 let cache = null
+let cacheTime = 0
 
 function enrichProduct(p) {
   return {
@@ -28,7 +30,7 @@ export function useProducts() {
     if (fetchedRef.current) return
     fetchedRef.current = true
 
-    if (cache) {
+    if (cache && Date.now() - cacheTime < CACHE_TTL) {
       setData(cache)
       setLoading(false)
       return
@@ -43,6 +45,7 @@ export function useProducts() {
           fromApi:  true,
         }
         cache = result
+        cacheTime = Date.now()
         setData(result)
       } catch (err) {
         console.warn('[useProducts] API unavailable — using fallback data:', err.message)
@@ -51,7 +54,7 @@ export function useProducts() {
           pods:     FALLBACK_PODS.map(enrichProduct),
           fromApi:  false,
         }
-        cache = fallback
+        // Don't cache fallback data — retry the API on the next visit
         setData(fallback)
         setError(err)
       } finally {
