@@ -67,7 +67,7 @@ export default function PodsSection({ pods, loading }) {
               Every sip, a story
             </h2>
             <p className="font-body text-lg text-brown-400 leading-relaxed">
-              Six flavours at KES 2,000 each. From bold Americano to creamy Latte Macchiato —
+              Six flavours, from bold Americano to creamy Latte Macchiato —
               and two Starbucks Reserve blends.
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function PodsSection({ pods, loading }) {
         {/* Price note */}
         {!loading && filtered.length > 0 && (
           <p className="mt-8 text-center font-ui text-xs text-brown-300">
-            All pods KES 2,000 per pack · Compatible with all Dolce Gusto machines
+            Compatible with all Dolce Gusto machines
           </p>
         )}
       </div>
